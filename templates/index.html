@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>映画ウォッチリスト</title>
+    <!-- <link rel="stylesheet" href="/static/style.css"> -->
+</head>
+
+<body>
+    <h1>🎬 映画ウォッチリスト</h1>
+
+    <!-- 映画検索フォーム -->
+    <form method="GET" action="/search">
+        <input type="text" name="title" placeholder="映画タイトルを入力" required>
+        <button type="submit">検索</button>
+    </form>
+
+    <!-- 映画一覧ページへのリンク -->
+    <nav>
+        <ul>
+            <li><a href="/wishlist/view">🎯 気になる映画一覧を見る</a></li>
+            <li><a href="/watched/view">✅ 見た映画一覧を見る</a></li>
+        </ul>
+    </nav>
+
+    <!-- 検索結果の表示 -->
+    {% if movie %}
+    <div class="result">
+        <h2>{{ movie.title }}</h2>
+        <p>{{ movie.overview }}</p>
+        <p>公開日: {{ movie.release_date }}</p>
+        {% if movie.poster_path %}
+        <img src="{{ movie.poster_path }}" alt="ポスター">
+        {% endif %}
+        <!-- 気になる映画に追加 -->
+        {% if not already_added_wishlist %}
+        <form method="POST" action="/add_to_wishlist">
+            <input type="hidden" name="title" value="{{ movie.title }}">
+            <input type="hidden" name="release_year" value="{{ movie.release_date[:4] }}">
+            <button type="submit">🎯 気になる映画に追加</button>
+        </form>
+        {% else %}
+        <p>✅ この映画はすでに「気になる映画」に追加されています。</p>
+        {% endif %}
+
+        <!-- 見た映画に追加 -->
+        {% if not already_added_watched %}
+        <form method="POST" action="/add_to_watched">
+            <input type="hidden" name="title" value="{{ movie.title }}">
+            <input type="hidden" name="release_year" value="{{ movie.release_date[:4] }}">
+            <button type="submit">✅ 見た映画に追加</button>
+        </form>
+        {% else %}
+        <p>🎉 この映画はすでに「見た映画」に追加されています。</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</body>
+
+</html>

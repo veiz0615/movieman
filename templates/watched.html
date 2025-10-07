@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>見た映画一覧</title>
+    <script src="{{ url_for('static', filename='watched.js') }}"></script>
+
+</head>
+<body>
+    <h1>✅ 見た映画</h1>
+
+    {% if movies %}
+        <ul>
+            {% for movie in movies %}
+                <li>
+                    <strong>{{ movie.title }}</strong>（{{ movie.release_year }} / {{ movie.genre or 'ジャンル不明' }})
+                    <button onclick="deleteMovie('{{ movie.id }}')">削除</button>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>まだ見た映画は登録されていません。</p>
+    {% endif %}
+
+    <p><a href="/">ホームに戻る</a></p>
+</body>
+
+</html>

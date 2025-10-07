@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>気になる映画一覧</title>
+    <script src="{{ url_for('static', filename='wishlist.js') }}" defer></script>
+
+</head>
+
+<body>
+    <h1>🎯 気になる映画</h1>
+
+    {% if movies %}
+    <ul>
+        {% for movie in movies %}
+        <li>
+            <strong>{{ movie.title }}</strong><br>
+            ({{ movie.release_year }} / {{ movie.genre or 'ジャンル不明' }})
+            <button onclick="markAsWatched('{{ movie.id }}')">見た！</button>
+            <button onclick="deleteMovie('{{ movie.id }}')">削除</button>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>まだ気になる映画は登録されていません。</p>
+    {% endif %}
+
+    <p><a href="/">ホームに戻る</a></p>
+</body>
+
+</html>
