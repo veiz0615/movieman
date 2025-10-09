@@ -1,12 +1,12 @@
 # ─────────────────────────────
 # Flask関連（ルーティング・テンプレート・フォーム処理）
 # ─────────────────────────────
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template
 
 # ─────────────────────────────
 # データベース関連（モデル・操作）
 # ─────────────────────────────
-from models import db, Movie
+from models import db
 
 # ─────────────────────────────
 # routesディレクトリからBlueprintを読み込む
