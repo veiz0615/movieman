@@ -1,6 +1,6 @@
 // 映画を「見た」に移動する関数
 function markAsWatched(id) {
-    fetch(`/api/wishlist/${parseInt(id)}`, { method: 'PUT' })
+    fetch(`/api/wishlist/${parseInt(id)}`, { method: 'PATCH' })
         .then(res => res.json())
         .then(data => location.reload());
 }

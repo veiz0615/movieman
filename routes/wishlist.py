@@ -35,7 +35,7 @@ def add_to_wishlist():
     return jsonify({'message': 'Movie added to wishlist'}), 201
 
 # 映画のステータスを "watched" に変更するAPI（PUT）
-@wishlist_bp.route('/api/wishlist/<int:movie_id>', methods=['PUT'])
+@wishlist_bp.route('/api/wishlist/<int:movie_id>', methods=['PATCH'])
 def move_to_watched(movie_id):
     try:
         # 対象の映画をIDで取得
