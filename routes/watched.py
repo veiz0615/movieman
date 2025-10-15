@@ -6,7 +6,7 @@ watched_bp = Blueprint('watched', __name__)
 
 
 # 見た映画一覧をテンプレートで表示するルート（GET）
-@watched_bp.route('/watched/view', methods=['GET'])
+@watched_bp.route('/watched', methods=['GET'])
 def view_watched():
     # statusが"watched"の映画を取得
     movies = Movie.query.filter_by(status='watched').all()
